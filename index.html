@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff0f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            max-width: 400px;
+            width: 85%;
+            transition: all 0.4s ease-in-out;
+            border: 2px solid #ffccd5;
+        }
+
+        h1 { color: #c9184a; font-size: 1.6rem; margin-bottom: 1.5rem; }
+        p { color: #590d22; font-size: 1rem; }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-si { 
+            background: linear-gradient(45deg, #ff4d6d, #ff758f); 
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-si:hover { transform: scale(1.1); }
+        .btn-no { background-color: #ffccd5; color: #c9184a; }
+
+        .hidden { display: none; }
+        
+        .img-main { 
+            width: 200px; 
+            height: auto;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla1" class="card">
+        <img src="https://latinflores.com/cdn/shop/files/bouquet12rosas_8654c3e0-e61c-48f2-a311-a92aceae04f5.jpg?v=1745296825&width=533" class="img-main" alt="Flores">
+        <h1>¿Me amas muchísimo? ❤️</h1>
+        <div class="buttons">
+            <button class="btn-si" onclick="irAFinal()">¡SÍ!</button>
+            <button class="btn-no" onclick="irASeguro()">No</button>
+        </div>
+    </div>
+
+    <div id="pantallaSeguro" class="card hidden">
+        <img src="https://www.shutterstock.com/image-vector/outline-hand-drawn-sad-smiley-600nw-2402361245.jpg" class="img-main" style="width:120px">
+        <h1>¿Estás totalmente seguro/a? 🥺</h1>
+        <div class="buttons">
+            <button class="btn-si" onclick="irAFinal()">Bueno, sí te amo</button>
+            <button class="btn-no" onclick="irAIncorrecto()">No, sigo seguro</button>
+        </div>
+    </div>
+
+    <div id="pantallaIncorrecto" class="card hidden">
+        <h1 style="color: #590d22;">⚠️ ERROR ⚠️</h1>
+        <p>Esa respuesta no está permitida en este servidor de amor.</p>
+        <div class="buttons">
+            <button class="btn-si" onclick="regresarInicio()">Volver a intentar</button>
+        </div>
+    </div>
+
+    <div id="pantallaFinal" class="card hidden">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIycXByZ3BqZGV4ZzRneGZqZnd4ZzRneGZqZnd4ZzRneGZqZnd4ZzRneGZqJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/KztT2c4u8mYYUiMKdJ/giphy.gif" class="img-main">
+        <h1>¡SABÍA QUE ME AMABAS! 😍</h1>
+        <p>Eres lo más especial de mi vida. ✨</p>
+        <button class="btn-si" onclick="lanzarConfetti()">¡Más amor! ❤️</button>
+    </div>
+
+    <script>
+        function ocultarTodas() {
+            document.getElementById('pantalla1').classList.add('hidden');
+            document.getElementById('pantallaSeguro').classList.add('hidden');
+            document.getElementById('pantallaIncorrecto').classList.add('hidden');
+            document.getElementById('pantallaFinal').classList.add('hidden');
+        }
+
+        function irASeguro() {
+            ocultarTodas();
+            document.getElementById('pantallaSeguro').classList.remove('hidden');
+        }
+
+        function irAIncorrecto() {
+            ocultarTodas();
+            document.getElementById('pantallaIncorrecto').classList.remove('hidden');
+        }
+
+        function regresarInicio() {
+            ocultarTodas();
+            document.getElementById('pantalla1').classList.remove('hidden');
+        }
+
+        function irAFinal() {
+            ocultarTodas();
+            document.getElementById('pantallaFinal').classList.remove('hidden');
+            document.body.style.backgroundColor = "#ffb3c1";
+            lanzarConfetti();
+        }
+
+        function lanzarConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff4d6d', '#c9184a', '#ff758f']
+            });
+        }
+    </script>
+</body>
+</html>
